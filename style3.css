@@ -1,0 +1,379 @@
+/* ==========================================================================
+   DATTE·NOUN — Style principal (Traçabilité & Coopératives)
+   ========================================================================== */
+
+:root {
+  --bg: #FAF6F0;
+  --surface: #FFFFFF;
+  --brand: #3E2112;
+  --brand-2: #5D331B;
+  --accent: #C88A2B;
+  --accent-soft: #F5E6C8;
+  --text: #24160E;
+  --muted: #6C584C;
+  --line: #E6D8C5;
+  --radius: 14px;
+  --shadow: 0 10px 28px rgba(36, 22, 14, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Naskh Arabic", sans-serif;
+  background: radial-gradient(circle at top, #FFFDF9 0%, var(--bg) 58%, #F2E7D8 100%);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   Header & Navigation
+   ========================================================================== */
+
+header {
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 65%, #7A4624 100%);
+  color: #FFFDF9;
+  padding: 2.2rem clamp(1.25rem, 4vw, 2.5rem);
+  text-align: center;
+  border-bottom: 4px solid var(--accent);
+}
+
+header img {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 0.65rem;
+  display: block;
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: 0.06em;
+}
+
+header p {
+  margin: 0.35rem 0 0;
+  color: #F6E9D7;
+}
+
+header small {
+  color: var(--accent-soft);
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 253, 249, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+nav ul {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0.75rem clamp(1rem, 4vw, 2rem);
+  max-width: 1120px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.9rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--brand);
+  font-weight: 600;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  background: var(--accent-soft);
+  color: var(--brand);
+  outline: none;
+}
+
+nav a.btn-langue {
+  background: var(--brand);
+  color: #FFFDF9;
+  border: 1px solid var(--accent);
+}
+
+nav a.btn-langue:hover {
+  background: var(--accent);
+  color: var(--brand);
+}
+
+/* ==========================================================================
+   Main & Sections
+   ========================================================================== */
+
+main {
+  max-width: 1120px;
+  margin: 2rem auto 3rem;
+  padding: 0 clamp(1rem, 4vw, 2rem);
+  display: grid;
+  gap: 2rem;
+}
+
+section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  box-shadow: var(--shadow);
+}
+
+section h2 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+  color: var(--brand);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+section h2::before {
+  content: "";
+  width: 6px;
+  height: 1.4em;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--accent), var(--brand-2));
+}
+
+/* ==========================================================================
+   Timeline de la campagne
+   ========================================================================== */
+
+main > section ol {
+  counter-reset: etape;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  display: grid;
+  gap: 0.9rem;
+}
+
+main > section ol::before {
+  content: "";
+  position: absolute;
+  top: 1.2rem;
+  bottom: 1.2rem;
+  left: 1.15rem;
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent), var(--line));
+}
+
+main > section ol > li {
+  counter-increment: etape;
+  position: relative;
+  padding: 0.9rem 1.1rem 0.9rem 3.1rem;
+  background: #FFFDF9;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 2px);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+main > section ol > li:hover {
+  transform: translateX(3px);
+  border-color: var(--accent);
+}
+
+main > section ol > li::before {
+  content: counter(etape);
+  position: absolute;
+  left: 0.55rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #FFFDF9;
+  border: 2px solid var(--accent);
+  font-weight: 800;
+  font-size: 0.85rem;
+  display: grid;
+  place-items: center;
+}
+
+main > section ol strong {
+  color: var(--brand);
+}
+
+/* ==========================================================================
+   Filtres Lot ID & Recherche
+   ========================================================================== */
+
+.filtres-oasis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.15rem;
+}
+
+.filtre-btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: #FAF5EC;
+  color: var(--brand);
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.filtre-btn:hover,
+.filtre-btn:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  outline: none;
+}
+
+.filtre-btn.is-active {
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+  color: #FFFDF9;
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(62, 33, 18, 0.18);
+}
+
+.form-field {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 1.35rem;
+}
+
+.form-field label {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--brand);
+}
+
+#recherche-lot {
+  width: 100%;
+  padding: 0.72rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #FFFDF9;
+  color: var(--text);
+  font-size: 0.96rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+#recherche-lot:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(200, 138, 43, 0.2);
+}
+
+/* ==========================================================================
+   Grille des coopératives
+   ========================================================================== */
+
+.oasis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.15rem;
+}
+
+#liste-coops article {
+  background: linear-gradient(180deg, #FFFDF9 0%, #FAF3E8 100%);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#liste-coops article:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(62, 33, 18, 0.12);
+}
+
+#liste-coops h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  color: var(--brand);
+}
+
+#liste-coops p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+#liste-coops code {
+  display: inline-block;
+  padding: 0.18rem 0.55rem;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--brand);
+  font-weight: 700;
+  font-size: 0.82rem;
+  border: 1px solid rgba(200, 138, 43, 0.35);
+}
+
+/* ==========================================================================
+   Footer & RTL
+   ========================================================================== */
+
+footer {
+  text-align: center;
+  padding: 1.6rem 1rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #FFFDF9;
+}
+
+footer p {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+html[dir="rtl"] main > section ol::before {
+  left: auto;
+  right: 1.15rem;
+}
+
+html[dir="rtl"] main > section ol > li {
+  padding: 0.9rem 3.1rem 0.9rem 1.1rem;
+}
+
+html[dir="rtl"] main > section ol > li:hover {
+  transform: translateX(-3px);
+}
+
+html[dir="rtl"] main > section ol > li::before {
+  left: auto;
+  right: 0.55rem;
+}
+
+@media print {
+  nav,
+  .filtres-oasis,
+  .form-field {
+    display: none !important;
+  }
+
+  section {
+    box-shadow: none;
+  }
+}

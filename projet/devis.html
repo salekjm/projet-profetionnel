@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DATTE·NOUN — Devis et commande B2B">
+  <title>DATTE·NOUN — Devis &amp; Commande B2B</title>
+  <link rel="stylesheet" href="style4.css">
+  <style>
+    #form-b2b .infos-logistique {
+      margin-top: 0.35rem;
+    }
+
+    @media print {
+      nav, .form-actions, .btn-langue {
+        display: none !important;
+      }
+
+      main {
+        display: block;
+        margin: 0;
+        padding: 0;
+      }
+
+      main section {
+        box-shadow: none;
+        border-color: #CBD5E1;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <header>
+    <img src="logo.svg" alt="Logo DATTE·NOUN" onerror="this.style.display='none'">
+    <h1>DATTE·NOUN</h1>
+    <p data-fr="Devis &amp; Commande B2B — Acheteurs professionnels" data-ar="عروض الأثمان وطلبات المهنيين B2B">Devis &amp; Commande B2B — Acheteurs professionnels</p>
+    <p><small data-fr="Étape 3 · Devis B2B" data-ar="المرحلة 3 · عروض B2B">Étape 3 · Devis B2B</small></p>
+    <link rel="stylesheet" href="style.css">
+  </header>
+
+  <nav aria-label="Navigation principale">
+    <ul>
+      <li><a href="index.html" data-fr="Accueil" data-ar="الرئيسية">Accueil</a></li>
+      <li><a href="varietes.html" data-fr="Variétés" data-ar="الأصناف">Variétés</a></li>
+      <li><a href="tracabilite.html" data-fr="Traçabilité" data-ar="التتبع">Traçabilité</a></li>
+      <li><a href="devis.html" data-fr="Devis B2B" data-ar="عروض B2B">Devis B2B</a></li>
+      <li><a href="#top" id="btn-langue" class="btn-langue" lang="ar" hreflang="ar">العربية</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section>
+      <h2 data-fr="Formulaire Devis B2B" data-ar="استمارة عرض الثمن B2B">Formulaire Devis B2B</h2>
+      <form id="form-b2b" novalidate>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="lot" data-fr="Lot" data-ar="الدفعة">Lot</label>
+            <select id="lot">
+              <option value="68">Jihel — Tighmert (68 MAD/kg)</option>
+              <option value="75">Boufeggous — Assa (75 MAD/kg)</option>
+              <option value="62">Boufeggous — Fask (62 MAD/kg)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="cond" data-fr="Conditionnement" data-ar="التلفيف">Conditionnement</label>
+            <select id="cond">
+              <option value="0">Coffret 1 kg (+0 MAD)</option>
+              <option value="120">Coffret 5 kg (+120 MAD)</option>
+              <option value="250">Gros export (+250 MAD)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="kg" data-fr="Quantité (kg)" data-ar="الكمية (كلغ)">Quantité (kg)</label>
+            <input type="number" id="kg" min="10" step="10" value="100">
+          </div>
+          <div class="form-field">
+            <label for="marge" data-fr="Marge revente (%)" data-ar="هامش إعادة البيع (%)">Marge revente (%)</label>
+            <input type="number" id="marge" min="0" max="100" step="1" value="20">
+          </div>
+          <div class="form-field">
+            <label for="ville" data-fr="Ville de livraison" data-ar="مدينة التوصيل">Ville de livraison</label>
+            <input type="text" id="ville" placeholder="Casablanca, Agadir, Rabat...">
+          </div>
+          <div class="form-field">
+            <label for="transport" data-fr="Transport" data-ar="النقل">Transport</label>
+            <select id="transport">
+              <option value="90" data-fr="Messagerie nationale (90 MAD)" data-ar="نقل وطني (90 درهم)">Messagerie nationale (90 MAD)</option>
+              <option value="220" data-fr="Camion frigorifique / dédié (220 MAD)" data-ar="شاحنة مخصصة (220 درهم)">Camion frigorifique / dédié (220 MAD)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="paiement" data-fr="Mode de paiement" data-ar="طريقة الأداء">Mode de paiement</label>
+            <select id="paiement">
+              <option value="Virement coopérative" data-fr="Virement coopérative" data-ar="تحويل تعاوني">Virement coopérative</option>
+              <option value="Paiement à la livraison" data-fr="Paiement à la livraison" data-ar="الأداء عند التسليم">Paiement à la livraison</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="ref-coop" data-fr="Référence coopérative" data-ar="مرجع التعاونية">Référence coopérative</label>
+            <input type="text" id="ref-coop" placeholder="GLM-TGH-2026-04">
+          </div>
+        </div>
+
+        <div class="infos-logistique">
+          <p class="estimation"><span data-fr="Total estimé :" data-ar="المجموع التقديري:">Total estimé :</span> <strong id="total-b2b">6 910 MAD</strong></p>
+          <p class="estimation"><span data-fr="Prix revente conseillé (avec marge) :" data-ar="ثمن إعادة البيع المقترح (مع الهامش):">Prix revente conseillé (avec marge) :</span> <strong id="revente-b2b">8 292 MAD</strong></p>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="btn-pdf" class="btn-commande" data-fr="Imprimer / Exporter PDF" data-ar="طباعة / تصدير PDF">Imprimer / Exporter PDF</button>
+          <a id="btn-wa-b2b" href="https://wa.me/212600000000" target="_blank" rel="noopener noreferrer" class="btn-secondaire lien-wa-btn" data-fr="Envoyer sur WhatsApp" data-ar="إرسال عبر واتساب">Envoyer sur WhatsApp</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p data-fr="2026 — DATTE·NOUN · Concept pédagogique" data-ar="2026 — DATTE·NOUN · مفهوم بيداغوجي">2026 — DATTE·NOUN · Concept pédagogique</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const params = new URLSearchParams(window.location.search);
+      const lotSel = document.getElementById("lot");
+      const condSel = document.getElementById("cond");
+      const kgInput = document.getElementById("kg");
+      const margeInput = document.getElementById("marge");
+      const villeInput = document.getElementById("ville");
+      const transSel = document.getElementById("transport");
+      const paiemSel = document.getElementById("paiement");
+      const refInput = document.getElementById("ref-coop");
+      const totalEl = document.getElementById("total-b2b");
+      const reventeEl = document.getElementById("revente-b2b");
+      const waBtn = document.getElementById("btn-wa-b2b");
+      const pdfBtn = document.getElementById("btn-pdf");
+      const langBtn = document.getElementById("btn-langue");
+
+      if (params.get("lot") && lotSel) lotSel.value = params.get("lot");
+      if (params.get("cond") && condSel) condSel.value = params.get("cond");
+
+      let lang = localStorage.getItem("datte_noun_lang") === "ar" ? "ar" : "fr";
+
+      function calc() {
+        const prix = Number(lotSel?.value) || 0;
+        const cond = Number(condSel?.value) || 0;
+        const kg = Math.max(0, Number(kgInput?.value) || 0);
+        const marge = Math.max(0, Number(margeInput?.value) || 0);
+        const trans = Number(transSel?.value) || 0;
+        const total = (prix * kg) + cond + trans;
+        const revente = Math.round(total * (1 + marge / 100));
+        const dev = lang === "ar" ? "درهم" : "MAD";
+
+        if (totalEl) totalEl.textContent = `${total.toLocaleString("fr-FR")} ${dev}`;
+        if (reventeEl) reventeEl.textContent = `${revente.toLocaleString("fr-FR")} ${dev}`;
+
+        const msg = `Devis DATTE·NOUN | ${lotSel.options[lotSel.selectedIndex].text} | ${kg} kg | Ville: ${villeInput.value || "-"} | Paiement: ${paiemSel.value} | Ref: ${refInput.value || "-"} | Total: ${total} ${dev}`;
+        if (waBtn) waBtn.href = `https://wa.me/212600000000?text=${encodeURIComponent(msg)}`;
+      }
+
+      [lotSel, condSel, kgInput, margeInput, villeInput, transSel, paiemSel, refInput].forEach(el => {
+        if (el) el.addEventListener("input", calc);
+        if (el) el.addEventListener("change", calc);
+      });
+      if (pdfBtn) pdfBtn.addEventListener("click", () => window.print());
+
+      function applyLang(l) {
+        const isAr = l === "ar";
+        document.documentElement.lang = isAr ? "ar" : "fr";
+        document.documentElement.dir = isAr ? "rtl" : "ltr";
+        document.querySelectorAll("[data-fr][data-ar]").forEach(el => {
+          el.innerHTML = isAr ? el.getAttribute("data-ar") : el.getAttribute("data-fr");
+        });
+        if (langBtn) langBtn.textContent = isAr ? "Français" : "العربية";
+        lang = l;
+        localStorage.setItem("datte_noun_lang", l);
+        calc();
+      }
+      if (langBtn) langBtn.addEventListener("click", e => { e.preventDefault(); applyLang(lang === "fr" ? "ar" : "fr"); });
+      applyLang(lang);
+    });
+  </script>
+</body>
+</html>

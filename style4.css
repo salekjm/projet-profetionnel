@@ -1,0 +1,310 @@
+/* ==========================================================================
+   DATTE·NOUN — Style principal (Devis & Commande B2B)
+   ========================================================================== */
+
+:root {
+  --bg: #FAF6F0;
+  --surface: #FFFFFF;
+  --brand: #3E2112;
+  --brand-2: #5D331B;
+  --accent: #C88A2B;
+  --accent-soft: #F5E6C8;
+  --text: #24160E;
+  --muted: #6C584C;
+  --line: #E6D8C5;
+  --radius: 14px;
+  --shadow: 0 10px 28px rgba(36, 22, 14, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Naskh Arabic", sans-serif;
+  background: radial-gradient(circle at top, #FFFDF9 0%, var(--bg) 58%, #F2E7D8 100%);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   Header & Navigation
+   ========================================================================== */
+
+header {
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 65%, #7A4624 100%);
+  color: #FFFDF9;
+  padding: 2.2rem clamp(1.25rem, 4vw, 2.5rem);
+  text-align: center;
+  border-bottom: 4px solid var(--accent);
+}
+
+header img {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 0.65rem;
+  display: block;
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: 0.06em;
+}
+
+header p {
+  margin: 0.35rem 0 0;
+  color: #F6E9D7;
+}
+
+header small {
+  color: var(--accent-soft);
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 253, 249, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+nav ul {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0.75rem clamp(1rem, 4vw, 2rem);
+  max-width: 1120px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.9rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--brand);
+  font-weight: 600;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  background: var(--accent-soft);
+  color: var(--brand);
+  outline: none;
+}
+
+nav a.btn-langue {
+  background: var(--brand);
+  color: #FFFDF9;
+  border: 1px solid var(--accent);
+}
+
+nav a.btn-langue:hover {
+  background: var(--accent);
+  color: var(--brand);
+}
+
+/* ==========================================================================
+   Main & Formulaire B2B
+   ========================================================================== */
+
+main {
+  max-width: 1120px;
+  margin: 2rem auto 3rem;
+  padding: 0 clamp(1rem, 4vw, 2rem);
+}
+
+section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  box-shadow: var(--shadow);
+}
+
+section h2 {
+  margin: 0 0 1.35rem;
+  font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+  color: var(--brand);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+section h2::before {
+  content: "";
+  width: 6px;
+  height: 1.4em;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--accent), var(--brand-2));
+}
+
+#form-b2b {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem 1.15rem;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.form-field label {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--brand);
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  padding: 0.72rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #FFFDF9;
+  color: var(--text);
+  font-size: 0.96rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(200, 138, 43, 0.2);
+}
+
+/* ==========================================================================
+   Bloc estimations & actions
+   ========================================================================== */
+
+.infos-logistique {
+  margin-top: 0.35rem;
+  display: grid;
+  gap: 0.65rem;
+  padding: 1.1rem 1.25rem;
+  background: linear-gradient(180deg, #FFFDF9 0%, #FAF2E4 100%);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--accent);
+  border-radius: var(--radius);
+}
+
+.estimation {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+}
+
+.estimation strong {
+  color: var(--brand);
+  font-size: 1.1rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 8px;
+  background: var(--accent-soft);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.btn-commande,
+.btn-secondaire.lien-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.78rem 1.35rem;
+  border-radius: 11px;
+  font-weight: 700;
+  font-size: 0.96rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.18s ease, filter 0.18s ease, background-color 0.18s ease;
+}
+
+.btn-commande {
+  border: 1px solid var(--accent);
+  color: #FFFDF9;
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+}
+
+.btn-secondaire.lien-wa-btn {
+  border: 1px solid #1E7E4B;
+  color: #155E37;
+  background: #E9F7EF;
+}
+
+.btn-commande:hover,
+.btn-commande:focus-visible,
+.btn-secondaire.lien-wa-btn:hover,
+.btn-secondaire.lien-wa-btn:focus-visible {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Footer, RTL & Print
+   ========================================================================== */
+
+footer {
+  text-align: center;
+  padding: 1.6rem 1rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #FFFDF9;
+}
+
+footer p {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+html[dir="rtl"] .infos-logistique {
+  border-left: 1px solid var(--line);
+  border-right: 5px solid var(--accent);
+}
+
+@media print {
+  nav,
+  .form-actions,
+  .btn-langue {
+    display: none !important;
+  }
+
+  main {
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+
+  main section {
+    box-shadow: none;
+    border-color: #CBD5E1;
+  }
+}

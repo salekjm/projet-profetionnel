@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DATTE·NOUN — Catalogue et fiches techniques des variétés oasiennes">
+  <title>DATTE·NOUN — Variétés &amp; Formats</title>
+  <link rel="stylesheet" href="style2.css">
+  <style>
+    .img-comparatif {
+      width: 120px;
+      height: 75px;
+      object-fit: cover;
+      display: block;
+      border-radius: calc(var(--radius) - 3px);
+      border: 1px solid var(--line);
+    }
+
+    .oasis-grid article {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .oasis-grid article p:last-child {
+      margin-top: auto;
+      padding-top: 0.35rem;
+    }
+
+    .oasis-grid .btn-commande {
+      width: 100%;
+      justify-content: center;
+      font-size: 0.9rem;
+      padding: 0.65rem 1rem;
+    }
+  </style>
+</head>
+<body id="top">
+  <header>
+    <img src="logo.svg" alt="Logo DATTE·NOUN" onerror="this.style.display='none'">
+    <h1>DATTE·NOUN</h1>
+    <p data-fr="Catalogue et fiches techniques — Jihel &amp; Boufeggous" data-ar="الكتالوج والبطاقات التقنية — جيهل وبوفكوس">Catalogue et fiches techniques — Jihel &amp; Boufeggous</p>
+    <p><small data-fr="Étape 1 · Variétés &amp; Formats" data-ar="المرحلة 1 · الأصناف والصيغ">Étape 1 · Variétés &amp; Formats</small></p>
+  </header>
+
+  <nav aria-label="Navigation principale">
+    <ul>
+      <li><a href="index.html" data-fr="Accueil" data-ar="الرئيسية">Accueil</a></li>
+      <li><a href="varietes.html" data-fr="Variétés" data-ar="الأصناف">Variétés</a></li>
+      <li><a href="tracabilite.html" data-fr="Traçabilité" data-ar="التتبع">Traçabilité</a></li>
+      <li><a href="devis.html" data-fr="Devis B2B" data-ar="عروض B2B">Devis B2B</a></li>
+      <li><a href="#top" id="btn-langue" class="btn-langue" lang="ar" hreflang="ar">العربية</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section>
+      <h2 data-fr="Comparatif détaillé des variétés" data-ar="مقارنة مفصلة بين الأصناف">Comparatif détaillé des variétés</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" data-fr="Critère" data-ar="المعيار">Critère</th>
+            <th scope="col" data-fr="Jihel (Tighmert)" data-ar="جيهل (تغمرت)">Jihel (Tighmert)</th>
+            <th scope="col" data-fr="Boufeggous (Assa / Fask)" data-ar="بوفكوس (أسا / فاسك)">Boufeggous (Assa / Fask)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-fr="Photo du lot" data-ar="صورة الدفعة">Photo du lot</td>
+            <td><img src="type 1.webp" alt="Lot Jihel" class="img-comparatif" onerror="this.style.display='none'"></td>
+            <td><img src="type3.webp" alt="Lot Boufeggous" class="img-comparatif" onerror="this.style.display='none'"></td>
+          </tr>
+          <tr>
+            <td data-fr="Humidité" data-ar="الرطوبة">Humidité</td>
+            <td>16–19%</td>
+            <td>18–22%</td>
+          </tr>
+          <tr>
+            <td data-fr="Calibre" data-ar="العيار">Calibre</td>
+            <td data-fr="Moyen · homogène" data-ar="متوسط · متجانس">Moyen · homogène</td>
+          </tr>
+          <tr>
+            <td data-fr="Goût" data-ar="المذاق">Goût</td>
+            <td data-fr="Doux, ferme, notes caramélisées" data-ar="حلو، متماسك، نكهة كراميل">Doux, ferme, notes caramélisées</td>
+          </tr>
+          <tr>
+            <td data-fr="Conservation" data-ar="مدة الحفظ">Conservation</td>
+            <td data-fr="12 mois (sec / frais)" data-ar="12 شهراً (جاف / بارد)">12 mois (sec / frais)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 data-fr="Formats de conditionnement" data-ar="صيغ التلفيف">Formats de conditionnement</h2>
+      <div class="oasis-grid">
+        <article>
+          <h3 data-fr="Coffret 1 kg" data-ar="علبة 1 كلغ">Coffret 1 kg</h3>
+          <p data-fr="Idéal détaillants et coffrets cadeaux. Lot Jihel par défaut." data-ar="مناسب للبيع بالتجزئة والهدايا. دفعة جيهل افتراضياً.">Idéal détaillants et coffrets cadeaux. Lot Jihel par défaut.</p>
+          <p><a class="btn-commande" href="devis.html?lot=68&cond=0" data-fr="Demander un devis" data-ar="طلب عرض ثمن">Demander un devis</a></p>
+        </article>
+        <article>
+          <h3 data-fr="Coffret 5 kg" data-ar="علبة 5 كلغ">Coffret 5 kg</h3>
+          <p data-fr="Format CHR / pâtisserie / coopératives. Lot Boufeggous Assa." data-ar="صيغة المطاعم والحلويات. دفعة بوفكوس أسا.">Format CHR / pâtisserie / coopératives. Lot Boufeggous Assa.</p>
+          <p><a class="btn-commande" href="devis.html?lot=75&cond=120" data-fr="Demander un devis" data-ar="طلب عرض ثمن">Demander un devis</a></p>
+        </article>
+        <article>
+          <h3 data-fr="Gros export" data-ar="جملة للتصدير">Gros export</h3>
+          <p data-fr="Cartons traçables grande capacité. Lot Boufeggous Fask." data-ar="كراتين تتبع بسعة كبيرة. دفعة بوفكوس فاسك.">Cartons traçables grande capacité. Lot Boufeggous Fask.</p>
+          <p><a class="btn-commande" href="devis.html?lot=62&cond=250" data-fr="Demander un devis" data-ar="طلب عرض ثمن">Demander un devis</a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p data-fr="2026 — DATTE·NOUN · Concept pédagogique" data-ar="2026 — DATTE·NOUN · مفهوم بيداغوجي">2026 — DATTE·NOUN · Concept pédagogique</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const btn = document.getElementById("btn-langue");
+      let lang = localStorage.getItem("datte_noun_lang") === "ar" ? "ar" : "fr";
+      function applyLang(l) {
+        const isAr = l === "ar";
+        document.documentElement.lang = isAr ? "ar" : "fr";
+        document.documentElement.dir = isAr ? "rtl" : "ltr";
+        document.querySelectorAll("[data-fr][data-ar]").forEach(el => {
+          el.innerHTML = isAr ? el.getAttribute("data-ar") : el.getAttribute("data-fr");
+        });
+        if (btn) btn.textContent = isAr ? "Français" : "العربية";
+        lang = l;
+        localStorage.setItem("datte_noun_lang", l);
+      }
+      if (btn) btn.addEventListener("click", e => { e.preventDefault(); applyLang(lang === "fr" ? "ar" : "fr"); });
+      applyLang(lang);
+    });
+  </script>
+</body>
+</html>

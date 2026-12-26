@@ -1,0 +1,776 @@
+/* ==========================================================================
+   QuickLab2.0 — Design Kit M104 (DATTE·NOUN)
+   ========================================================================== */
+
+:root {
+  --brand: #4A2511;
+  --brand-2: #7F4F24;
+  --bg: #FAF4ED;
+  --ink: #21130A;
+  --accent: #C99700;
+  --surface: #FFFFFF;
+  --radius: 10px;
+  --line: rgba(15, 23, 42, 0.12);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--ink);
+  background-color: var(--bg);
+  line-height: 1.65;
+  font-size: 16px;
+}
+
+/* En-tête héro */
+body > header {
+  position: relative;
+  padding: 2.75rem clamp(1.25rem, 4vw, 3.5rem);
+  color: #FFFFFF;
+  background-color: var(--brand);
+  background-image: radial-gradient(rgba(255,255,255,0.14) 1.5px, transparent 1.5px), linear-gradient(125deg, var(--brand) 0%, var(--brand-2) 100%);
+  background-size: 22px 22px, cover;
+  border-bottom: 4px solid var(--accent);
+}
+
+body > header > * {
+  max-width: 1140px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+body > header img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  display: block;
+  margin-inline-start: max(0px, calc((100% - 1140px) / 2));
+  margin-bottom: 1rem;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+body > header h1 {
+  margin: 0 0 0.45rem;
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+body > header p {
+  margin: 0.25rem auto;
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 72ch;
+}
+
+body > header small {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(0, 0, 0, 0.28);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius);
+}
+
+/* Barre de navigation */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 0.65rem clamp(1.25rem, 4vw, 3.5rem);
+  backdrop-filter: blur(8px);
+}
+
+nav ul {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 1140px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+}
+
+nav li {
+  margin: 0;
+}
+
+nav a {
+  display: inline-block;
+  padding: 0.45rem 0.95rem;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ink);
+  transition: all 0.18s ease;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+}
+
+nav a:hover,
+nav a:focus-visible {
+  color: #FFFFFF;
+  background: var(--brand);
+  border-color: var(--accent);
+}
+
+nav a.btn-langue {
+  margin-inline-start: auto;
+  padding: 0.42rem 1rem;
+  background: var(--bg);
+  color: var(--brand);
+  border: 1px solid color-mix(in srgb, var(--accent) 65%, var(--line));
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(74, 37, 17, 0.08);
+}
+
+nav a.btn-langue::before {
+  content: "🌐 ";
+}
+
+nav a.btn-langue:hover,
+nav a.btn-langue:focus-visible {
+  background: var(--brand);
+  color: #FFFFFF;
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* Contenu principal + disposition responsive avec <aside> */
+main {
+  max-width: 1140px;
+  margin: 2rem auto;
+  padding: 0 clamp(1.25rem, 4vw, 2rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+@media (min-width: 860px) {
+  main:has(> aside) {
+    grid-template-columns: minmax(0, 2.15fr) minmax(260px, 1fr);
+  }
+  main:has(> aside) > section,
+  main:has(> aside) > table,
+  main:has(> aside) > figure,
+  main:has(> aside) > details,
+  main:has(> aside) > form {
+    grid-column: 1;
+  }
+  main:has(> aside) > aside {
+    grid-column: 2;
+    grid-row: 1 / span 6;
+    position: sticky;
+    top: 4.4rem;
+  }
+}
+
+main section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  animation: qlFadeIn 0.35s ease both;
+}
+
+section h2 {
+  margin: 0 0 1rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--brand);
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+section h2::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  display: inline-block;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+section p {
+  margin: 0 0 0.85rem;
+  color: var(--ink);
+}
+
+/* Articles en cartes */
+section:has(> article) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem 1.25rem;
+}
+
+section:has(> article) > h2,
+section:has(> article) > p {
+  grid-column: 1 / -1;
+}
+
+article {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--brand-2);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.25rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+article:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+}
+
+article h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+article p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.fiche-calibrage {
+  margin: 0.75rem 0 0;
+  padding-inline-start: 1.15rem;
+  font-size: 0.88rem;
+}
+
+.oasis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.9rem;
+}
+
+/* Zone latérale <aside> */
+aside {
+  background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1.35rem 1.5rem;
+}
+
+aside h2,
+aside h3 {
+  margin: 0 0 0.9rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--brand);
+}
+
+aside dl {
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+aside dt {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #475569;
+}
+
+aside dd {
+  margin: 0.1rem 0 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--brand);
+  padding-bottom: 0.65rem;
+  border-bottom: 1px dashed var(--line);
+}
+
+/* Filtres du tableau */
+.filtres-oasis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+}
+
+.filtre-btn {
+  padding: 0.35rem 0.8rem;
+  font-size: 0.84rem;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--brand);
+  border: 1px solid var(--line);
+}
+
+.filtre-btn.is-active,
+.filtre-btn:hover {
+  background: var(--brand);
+  color: #FFFFFF;
+  border-color: var(--accent);
+}
+
+/* Listes, figures, tableaux, accordéons */
+ul, ol {
+  padding-left: 1.35rem;
+  margin: 0.5rem 0 1rem;
+}
+
+li {
+  margin-bottom: 0.35rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+figure {
+  margin: 1.25rem 0;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+figure img {
+  display: block;
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+figcaption {
+  padding: 0.65rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #475569;
+  border-top: 1px solid var(--line);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  font-size: 0.93rem;
+}
+
+caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--brand);
+  padding: 0 0 0.6rem;
+}
+
+thead th, th {
+  background: var(--brand);
+  color: #FFFFFF;
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+td {
+  padding: 0.65rem 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+tbody tr:nth-child(even) {
+  background: var(--bg);
+}
+
+tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+tbody tr:hover {
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+}
+
+details {
+  margin: 0.85rem 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  padding: 0.75rem 1rem;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+details[open] summary {
+  margin-bottom: 0.5rem;
+}
+
+mark {
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+  color: var(--ink);
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+time {
+  font-weight: 600;
+  color: var(--brand-2);
+}
+
+/* Formulaires */
+form {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1rem;
+  padding: 1.15rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.85rem;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.25rem;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+button, input[type="submit"] {
+  padding: 0.6rem 1.25rem;
+  background: var(--brand);
+  color: #FFFFFF;
+  border: none;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover, input[type="submit"]:hover {
+  background: var(--brand-2);
+}
+
+.btn-commande {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.5rem;
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.96rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 16px rgba(74, 37, 17, 0.22);
+}
+
+.btn-commande::after {
+  content: "→";
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.btn-secondaire {
+  background: var(--surface);
+  color: var(--brand);
+  border: 1px solid var(--brand);
+}
+
+/* Images des variétés & conditionnement */
+.media-galerie img {
+  max-height: 340px;
+  object-fit: cover;
+}
+
+.article-media {
+  margin: 0 0 0.85rem;
+  border-radius: calc(var(--radius) - 2px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.article-media img {
+  display: block;
+  width: 100%;
+  height: 185px;
+  object-fit: cover;
+  border-radius: 0;
+  transition: transform 0.25s ease;
+}
+
+article:hover .article-media img {
+  transform: scale(1.03);
+}
+
+/* Réseaux sociaux dans #contact */
+.contact-reseaux {
+  margin-top: 1.15rem;
+  padding-top: 0.95rem;
+  border-top: 1px dashed var(--line);
+}
+
+.contact-reseaux h4 {
+  margin: 0 0 0.7rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--brand);
+}
+
+.reseaux-liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.lien-reseau {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: var(--brand);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 3px 10px rgba(33, 19, 10, 0.14);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.lien-reseau svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.lien-reseau.is-fb { background: #1877F2; }
+.lien-reseau.is-ig { background: linear-gradient(135deg, #F58529 0%, #DD2A7B 55%, #8134AF 100%); }
+.lien-reseau.is-wa { background: #25D366; color: #0B2414; }
+
+.lien-reseau:hover,
+.lien-reseau:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(33, 19, 10, 0.22);
+  filter: brightness(1.05);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Support RTL */
+html[dir="rtl"] caption,
+html[dir="rtl"] thead th,
+html[dir="rtl"] th,
+html[dir="rtl"] td {
+  text-align: right;
+}
+
+/* Messages de validation */
+.message-commande {
+  margin: 0.5rem 0 0;
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.message-commande.is-ok {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.message-commande.is-error {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+/* Pied de page */
+body > footer {
+  margin-top: 3rem;
+  padding: 1.75rem clamp(1.25rem, 4vw, 3.5rem);
+  background: #0A1224;
+  color: rgba(255, 255, 255, 0.88);
+  border-top: 3px solid var(--accent);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+body > footer p {
+  margin: 0.25rem auto;
+  max-width: 1140px;
+}
+
+@keyframes qlFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  nav { position: static; }
+  body > header, body > footer { break-inside: avoid; }
+  .btn-commande, .btn-langue { box-shadow: none; }
+}
+/* ==========================================================================
+   Extensions DATTE·NOUN : fiches lot, logistique, FAQ, RTL & boutons action
+   ========================================================================== */
+.fiche-calibrage code,
+.oasis-card code,
+#table-stocks code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82em;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--brand) 8%, var(--surface));
+  color: var(--brand);
+}
+
+.infos-logistique {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.85rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+}
+
+.infos-logistique .estimation {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.lien-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+html[dir="rtl"] .infos-logistique {
+  border-left: 1px solid var(--line);
+  border-right: 4px solid var(--accent);
+}
+
+html[dir="rtl"] .fiche-calibrage,
+html[dir="rtl"] ol {
+  padding-left: 0;
+  padding-right: 1.35rem;
+}
+/* ==========================================================================
+   3 boutons pages dans la navigation (varietes, tracabilite, devis)
+   ========================================================================== */
+nav a.btn-page {
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--brand);
+  border: 1px solid color-mix(in srgb, var(--brand) 28%, var(--line));
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(33, 19, 10, 0.08);
+}
+
+nav a.btn-page::after {
+  content: " ↗";
+  color: var(--accent);
+  font-weight: 800;
+}
+
+nav a.btn-page:hover,
+nav a.btn-page:focus-visible {
+  background: var(--brand);
+  color: #FFFFFF;
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+nav a.btn-page.is-accent {
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+  color: #FFFFFF;
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+}
